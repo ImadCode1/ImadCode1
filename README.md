@@ -2,7 +2,7 @@
 
 <br>
 
-# Imadeddine Aït Benhammou
+# Imadeddine Mohamed Aït Benhammou
 
 ### Du code propre. Des applications complètes.
 
