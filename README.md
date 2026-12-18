@@ -22,7 +22,3 @@ I build web and mobile apps, games, and connected IoT systems — always learnin
 <br><br>
 
 <a href="mailto:imadeddineait1@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" /><img alt="Let's build something. Looking for a software development internship; email is fastest. A small cat trots across, stops to blink, and trots on." src="assets/footer-light.svg" width="100%" /></picture></a>
-
-<br>
-
-<sub>README design inspired by [aahil.is-a.dev](https://aahil.is-a.dev) ([MIT](https://github.com/aahil-khan/portfolio-canvas)).</sub>
