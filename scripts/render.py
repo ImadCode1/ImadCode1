@@ -261,44 +261,45 @@ HERO_BODY = ["  > ^ <", ' (")_(")']
 
 
 NOW = [
-    ("building", "AI interviews"),
-    ("", "at Oddmind"),
-    ("tinkering", "GNOME extensions"),
-    ("chasing", "OSS contributions"),
-    ("studying", "Thapar, final yr"),
-    ("", "+ IIT Madras"),
-    ("", "diploma"),
+    ("studying", "Software Eng."),
+    ("", "at Bois-de-Boulogne"),
+    ("tutoring", "Computer Science"),
+    ("building", "NightFall + IoT"),
+    ("hacked", "BooksForLess"),
+    ("certified", "Cisco CCNA 1"),
+    ("seeking", "Dev internship"),
 ]
 
 
 def hero(theme):
     W, H = 840, 404
-    c = Svg(W, H, theme, "Aahil Khan, Bareilly, India. Full-stack engineer building AI retrieval and agent "
-            "systems that hold up in production. A cat sits on a now.txt window: building AI interviews "
-            "at Oddmind, tinkering with GNOME extensions, chasing OSS contributions, final year at Thapar "
-            "plus an IIT Madras diploma.", still=6)
+    c = Svg(W, H, theme, "Imadeddine Ait Benhammou (ImadCode1), Montreal, QC. Software engineering student "
+            "and computer science tutor building web, mobile, games, and IoT systems. A cat sits on a now.txt "
+            "window: studying Software Engineering at Bois-de-Boulogne, tutoring CS, building NightFall and IoT, "
+            "hacked BooksForLess, Cisco CCNA 1 certified, seeking a dev internship.",
+            still=6)
     t = c.t
     c.add(c.paper(2, 2, W - 10, H - 10))
 
     x0 = 40
-    c.add(c.text(x0, 58, "BAREILLY, INDIA", size=11, weight=500, fill="muted", spacing=0.16))
-    lx = x0 + advance(("G", 500), "BAREILLY, INDIA", 11, 0.16) + 14
+    c.add(c.text(x0, 58, "MONTRÉAL, QC", size=11, weight=500, fill="muted", spacing=0.16))
+    lx = x0 + advance(("G", 500), "MONTRÉAL, QC", 11, 0.16) + 14
     c.add(f'<line x1="{lx:.1f}" y1="54" x2="460" y2="54" stroke="{t["subtle"]}" stroke-width="1"/>')
 
     # The name rises into place, like the site's hero.
     c.rule("@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}")
-    for i, (word, y) in enumerate([("AAHIL", 150), ("KHAN", 236)]):
+    for i, (word, y) in enumerate([("IMAD", 150), ("CODE1", 236)]):
         c.add(f'<g style="animation:rise .7s cubic-bezier(.16,1,.3,1) {0.1 + i * 0.12}s both">'
               + c.text(x0 - 4, y, word, size=100, weight=700, spacing=-0.03) + "</g>")
 
     # Headline: the bold phrase lands word by word, then gets its highlighter.
-    c.add(c.text(x0, 294, "Full-stack engineer building", size=22))
+    c.add(c.text(x0, 294, "Software engineering student", size=22))
     wx = x0
-    for i, word in enumerate("AI retrieval and agent systems".split()):
+    for i, word in enumerate("building web, mobile & IoT".split()):
         c.add(c.text(wx, 324, word, size=22, weight=700, attrs=c.win([(0.6 + i * 0.14, None)], 3)))
         wx += advance(("G", 700), word + " ", 22)
-    c.add(c.text(x0, 354, "that hold up in production.", size=22))
-    hl_w = advance(("G", 700), "AI retrieval and agent systems", 22)
+    c.add(c.text(x0, 354, "and tutoring CS at Bois-de-Boulogne.", size=22))
+    hl_w = advance(("G", 700), "building web, mobile & IoT", 22)
     c.rule("@keyframes swipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}")
     c.add(f'<rect x="{x0}" y="329" width="{hl_w:.1f}" height="5" rx="1.5" fill="{t["accent"]}" '
           f'style="transform-box:fill-box;transform-origin:left;animation:swipe .6s cubic-bezier(.16,1,.3,1) 1.5s both"/>')
@@ -375,56 +376,6 @@ BUTTONS = {
 }
 
 
-# ------------------------------------------------------------------ views
-
-# The README loads this counter as an invisible image, so every visit counts.
-# It only counts requests from GitHub's image proxy, so reading it here is free.
-COUNTER = "https://komarev.com/ghpvc/?username=aahil-khan"
-
-
-def views_button(theme, views):
-    """A pill like the plain buttons, with a live dot instead of an arrow."""
-    t = THEMES[theme]
-    label = f"{views:,} profile views"
-    size = 15
-    tw = advance(("G", 500), label, size)
-    pad = 22
-    dot = 10 + 10
-    w = pad + dot + tw + pad
-    W, H = int(w + 10), 56
-    c = Svg(W, H, theme, label, still=0)
-    h = 44
-    cy = 4 + h / 2
-    c.add(f'<rect x="6" y="8" width="{w - 4:.1f}" height="{h}" rx="22" fill="{t["border"]}"/>'
-          f'<rect x="2" y="4" width="{w - 4:.1f}" height="{h}" rx="22" fill="{t["surface"]}" '
-          f'stroke="{t["border"]}" stroke-width="2"/>')
-    c.rule("@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(2.4);opacity:0}}")
-    c.add(f'<circle cx="{pad + 5}" cy="{cy}" r="5" fill="{t["accent"]}" '
-          f'style="transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite"/>'
-          f'<circle cx="{pad + 5}" cy="{cy}" r="5" fill="{t["accent"]}" stroke="{t["border"]}" stroke-width="1.5"/>')
-    c.add(c.text(pad + dot, cy + 5, label, size=size, weight=500))
-    return c.render()
-
-
-def render_views():
-    views = json.loads(VIEWS.read_text())["views"]
-    for theme in THEMES:
-        (OUT / f"btn-views-{theme}.svg").write_text(views_button(theme, views))
-
-
-def update_views():
-    """Read the counter, then redraw only the views pill."""
-    state = json.loads(VIEWS.read_text())
-    req = urllib.request.Request(COUNTER, headers={"User-Agent": "aahil-khan-readme"})
-    svg = urllib.request.urlopen(req, timeout=20).read().decode()
-    total = int(re.findall(r">([\d,]+)</text>", svg)[-1].replace(",", ""))
-    if total > state["views"]:
-        state["views"] = total
-        VIEWS.write_text(json.dumps(state, indent=2) + "\n")
-        render_views()
-    print(f"views {state['views']}")
-
-
 # ------------------------------------------------------------------- work
 
 def work_head(theme):
@@ -462,14 +413,12 @@ CW = MONO * FS
 ROW_Y = (40, 62, 84)
 
 
-def sop_opera(theme):
-    c = Svg(840, 124, theme, "02 SOP Opera: agentic industrial safety intelligence. Winner, Economic Times "
-            "AI Hackathon 2.0. A sensor trace crosses its limit, an agent acts, and the decision joins a "
-            "tamper-evident hash chain.", still=5)
-    work_row(c, "02", "SOP Opera", "Agentic industrial safety intelligence", "WINNER · ET AI HACKATHON 2.0",
-             ["PYTHON", "LANGGRAPH", "FASTAPI", "NEXT.JS"])
+def greenhouse(theme):
+    c = Svg(840, 124, theme, "02 Greenhouse IoT: automated vent door with Raspberry Pi, FastAPI, and Azure sync.", still=5)
+    work_row(c, "02", "Greenhouse IoT", "Automated vent door with offline sync & Azure control", "",
+             ["PYTHON", "RASPBERRY PI", "FASTAPI", "AZURE"])
     t = c.t
-    col0, cols = 4, 30
+    col0, cols = 5, 29
     unit = "_.-~-._.-~-.__.-~-._.-" + "/\\" + "_.-~-._"
     spike_at = unit.index("/\\")
     U = len(unit)
@@ -482,35 +431,35 @@ def sop_opera(theme):
     runs = []
     for _ in range(reps):
         runs += [(unit[:spike_at], "muted"), ("/\\", t["signal"]), (unit[spike_at + 2:], "muted")]
-    c.add(c.text(TX, ROW_Y[0], "vib", size=FS, mono=True, fill="subtle"))
+    c.add(c.text(TX, ROW_Y[0], "temp", size=FS, mono=True, fill="subtle"))
     c.add(f'<g clip-path="url(#{clip})"><g style="animation:scroll {period:.2f}s steps({U}) infinite">'
           + c.rich(TX + col0 * CW, ROW_Y[0], runs, size=FS) + "</g></g>")
-    m = col0 + 24
+    m = col0 + 23
     c.add(f'<line x1="{TX + m * CW + CW / 2:.1f}" y1="{ROW_Y[0] - 14}" x2="{TX + m * CW + CW / 2:.1f}" y2="{ROW_Y[0] + 5}" '
           f'stroke="{t["subtle"]}" stroke-dasharray="2 3"/>')
     hit = ((col0 + spike_at - m) % U) * step
     laps = 4
     long = period * laps
-    acts = ["isolate pump P-12", "notify shift lead", "lock valve V-3", "log and close"]
-    blocks = ["a3f9", "9c1e", "e07b", "41d2"]
+    acts = ["temp > 20C -> open", "light > 60 -> delay", "local MySQL cached", "synced Azure Cosmos"]
+    blocks = ["pi01", "hub2", "ws03", "db04"]
     for k in range(laps):
         at = hit + k * period
         c.add(c.rich(TX, ROW_Y[1], [("! ", t["signal"]), (acts[k], "ink")], size=FS,
                      attrs=c.win([(at, min(at + period - 0.2, long))], long, True)))
         seg = f"[{blocks[k]}]" if k == 0 else f"-[{blocks[k]}]"
-        bx = TX + (4 + k * 7 - (1 if k else 0)) * CW
+        bx = TX + (5 + k * 7 - (1 if k else 0)) * CW
         c.add(c.text(bx, ROW_Y[2], seg, size=FS, mono=True, attrs=c.win([(at + 0.6, long - 0.2)], long, True)))
-    c.add(c.text(TX, ROW_Y[2], "log", size=FS, mono=True, fill="subtle"))
+    c.add(c.text(TX, ROW_Y[2], "sync", size=FS, mono=True, fill="subtle"))
     return c.render()
 
 
-def konta(theme):
-    c = Svg(840, 124, theme, "03 Konta: local-first, context-aware browsing. Winner, Samsung PRISM Web Agent "
-            "Hackathon. Open tabs become a graph you can search in plain words.", still=6.5)
-    work_row(c, "03", "Konta", "Local-first context-aware browsing", "WINNER · SAMSUNG PRISM",
-             ["REACT", "TYPESCRIPT", "CHROME"])
+def chapterzero(theme):
+    c = Svg(840, 124, theme, "03 ChapterZero: manga reading and tracking platform with OAuth and AI summaries.",
+            still=6.5)
+    work_row(c, "03", "ChapterZero", "Manga reading platform with OAuth & AI summaries", "",
+             ["REACT", "EXPRESS.JS", "MONGODB", "DOCKER"])
     P, end = 9.0, 8.5
-    tabs = [(0, "[github]"), (9, "[arxiv]"), (17, "[docs]"), (24, "[yt]")]
+    tabs = [(0, "[catalog]"), (10, "[read]"), (17, "[lists]"), (25, "[ai]")]
     for k, (col, tab) in enumerate(tabs):
         c.add(c.text(TX + col * CW, ROW_Y[0], tab, size=FS, mono=True, fill="muted",
                      attrs=c.win([(0.2 + k * 0.3, end)], P, True)))
@@ -522,28 +471,26 @@ def konta(theme):
     for n in nodes:
         graph[n] = "o"
     c.add(c.text(TX, ROW_Y[1], "".join(graph), size=FS, mono=True, fill="subtle", attrs=c.win([(1.5, end)], P, True)))
-    q, done = typed(c, TX, ROW_Y[2], '? "that rag paper"', 2.3, P, cps=16, end=end, size=FS)
+    q, done = typed(c, TX, ROW_Y[2], "? summarize thread", 2.3, P, cps=16, end=end, size=FS)
     c.add(q)
     lit = c.win([(done + 0.3, end)], P, True)
-    c.add(c.rich(TX + 18 * CW, ROW_Y[2], [(" -> ", "subtle"), ("arxiv", "ink")], size=FS, attrs=lit))
-    # The tab and node it came from light up, covering the plain ones.
-    for col, row, glyph in [(tabs[1][0], 0, tabs[1][1]), (nodes[1], 1, "@")]:
+    c.add(c.rich(TX + 18 * CW, ROW_Y[2], [(" -> ", "subtle"), ("ready", "ink")], size=FS, attrs=lit))
+    for col, row, glyph in [(tabs[3][0], 0, tabs[3][1]), (nodes[3], 1, "@")]:
         y = ROW_Y[row]
         c.add(f'<g {lit}><rect x="{TX + col * CW:.1f}" y="{y - 11}" width="{len(glyph) * CW:.1f}" height="14" '
               f'fill="{c.t["page"]}"/>' + c.text(TX + col * CW, y, glyph, size=FS, mono=True, fill="signal") + "</g>")
     return c.render()
 
 
-def flowsync(theme):
-    c = Svg(840, 124, theme, "04 FlowSync AI: project memory for coding agents, over MCP. Innovation Award, "
-            "Agentic AI Hackathon, Ulster University. Pushes stream into a project brain an agent can ask later.",
+def eventify(theme):
+    c = Svg(840, 124, theme, "04 Eventify: Android event discovery app with Ticketmaster API, Firebase, and Room.",
             still=7)
-    work_row(c, "04", "FlowSync AI", "Project memory for coding agents, over MCP", "INNOVATION AWARD · ULSTER",
-             ["TYPESCRIPT", "PYTHON", "AWS", "BEDROCK"])
+    work_row(c, "04", "Eventify", "Android event discovery app with Ticketmaster API", "",
+             ["KOTLIN", "JETPACK COMPOSE", "RETROFIT", "FIREBASE"])
     P, end = 10.0, 9.5
-    s, t1 = typed(c, TX, ROW_Y[0], "$ git push origin main", 0.2, P, cps=20, end=end, size=FS)
+    s, t1 = typed(c, TX, ROW_Y[0], "$ discover --city montreal", 0.2, P, cps=20, end=end, size=FS)
     c.add(s)
-    c.add(c.text(TX, ROW_Y[1], "  --------> [brain", size=FS, mono=True, fill="subtle", attrs=c.win([(t1 + 0.2, end)], P, True)))
+    c.add(c.text(TX, ROW_Y[1], "  --------> [Room ", size=FS, mono=True, fill="subtle", attrs=c.win([(t1 + 0.2, end)], P, True)))
     t2 = t1 + 0.4
     for k in range(3):
         for j in range(8):
@@ -552,28 +499,27 @@ def flowsync(theme):
     fills = ["       ]", " #     ]", " ###   ]", " ##### ]"]
     spans = [(t1 + 0.2, t2 + 0.4), (t2 + 0.4, t2 + 0.9), (t2 + 0.9, t2 + 1.4), (t2 + 1.4, end)]
     c.add(frames(c, TX + 18 * CW, ROW_Y[1], fills, spans, P, size=FS, fill="muted"))
-    q, t3 = typed(c, TX, ROW_Y[2], "? why qdrant", t2 + 1.9, P, cps=16, end=end, size=FS)
+    q, t3 = typed(c, TX, ROW_Y[2], "? saved events", t2 + 1.9, P, cps=16, end=end, size=FS)
     c.add(q)
-    c.add(c.rich(TX + 12 * CW, ROW_Y[2], [(" -> ", "subtle"), ("see 3f2a", "ink")], size=FS,
+    c.add(c.rich(TX + 14 * CW, ROW_Y[2], [(" -> ", "subtle"), ("Firestore", "ink")], size=FS,
                  attrs=c.win([(t3 + 0.3, end)], P, True)))
     return c.render()
 
 
-def holt(theme):
-    c = Svg(840, 124, theme, "01 holt: finds open-source projects that will actually merge your first PR. "
-            "Winner, micro1 Frontier Engineering Challenge. It reads a repository's pull-request history "
-            "and returns a verdict.", still=7)
-    work_row(c, "01", "holt", "Finds OSS projects that will actually merge your first PR",
-             "WINNER · MICRO1 FRONTIER ENGINEERING CHALLENGE", ["PYTHON", "TYPESCRIPT", "GITHUB API"])
+def booksforless(theme):
+    c = Svg(840, 124, theme, "01 BooksForLess: mobile app for students to resell or donate textbooks. "
+            "Built at Hackdecouverte II, Concordia University.", still=7)
+    work_row(c, "01", "BooksForLess", "Textbook resale mobile app for students", "HACKDÉCOUVERTE II",
+             ["REACT NATIVE", "EXPO", "TYPESCRIPT", "SUPABASE"])
     P, end = 10.0, 9.5
-    s, t1 = typed(c, TX, ROW_Y[0], "$ holt analyze owner/repo", 0.2, P, cps=18, end=end, size=FS)
+    s, t1 = typed(c, TX, ROW_Y[0], "$ scan isbn 978-2-1234", 0.2, P, cps=18, end=end, size=FS)
     c.add(s)
-    c.add(c.text(TX, ROW_Y[1], "reading PRs", size=FS, mono=True, fill="subtle", attrs=c.win([(t1 + 0.2, end)], P, True)))
+    c.add(c.text(TX, ROW_Y[1], "listing book", size=FS, mono=True, fill="subtle", attrs=c.win([(t1 + 0.2, end)], P, True)))
     bars = ["[      ]", "[##    ]", "[####  ]", "[######]"]
     spans = [(t1 + 0.2 + k * 0.5, t1 + 0.7 + k * 0.5 if k < 3 else end) for k in range(4)]
-    c.add(frames(c, TX + 12 * CW, ROW_Y[1], bars, spans, P, size=FS, fill="muted"))
+    c.add(frames(c, TX + 13 * CW, ROW_Y[1], bars, spans, P, size=FS, fill="muted"))
     t2 = t1 + 2.4
-    c.add(c.rich(TX, ROW_Y[2], [("verdict ", "subtle"), ("Worth your time", c.t["signal"])], size=FS,
+    c.add(c.rich(TX, ROW_Y[2], [("pickup ", "subtle"), ("QR code ready", c.t["signal"])], size=FS,
                  attrs=c.win([(t2, end)], P, True)))
     return c.render()
 
@@ -582,19 +528,22 @@ def holt(theme):
 # ------------------------------------------------------------------ stack
 
 STACK = [
-    ("Languages", [("Python", "python-original"), ("TypeScript", "Typescript"), ("JavaScript", "javascript-original")]),
-    ("Frameworks", [("React", "react-original"), ("Next.js", "nextjs-original"), ("Node.js", "nodejs-original"),
-                    ("Express", "express-original"), ("FastAPI", "FastAPI"), ("Flask", "flask-original")]),
-    ("Databases", [("PostgreSQL", "postgresql-original"), ("MySQL", "mysql-original"), ("Redis", "redis-original"),
-                   ("DynamoDB", "dynamodb-original"), ("Prisma", "prisma-original")]),
-    ("Cloud & DevOps", [("AWS", "amazonwebservices-original-wordmark"), ("Docker", "docker-original"),
-                        ("GitHub Actions", "githubactions-original"), ("Nginx", "nginx"), ("Git", "git-original")]),
-    ("AI / ML", [("RAG", None), ("LangGraph", None), ("Vector search", None), ("LLMs", None), ("Multi-agent systems", None)]),
-    ("Testing", [("Jest", "jest-plain"), ("Vitest", "Vitest")]),
+    ("Languages", [("Java", "java-original"), ("Kotlin", "kotlin-original"), ("C#", "csharp-original"),
+                   ("Python", "python-original"), ("Rust", "rust-original")]),
+    ("Web", [("TypeScript", "Typescript"), ("JavaScript", "javascript-original"), ("React", "react-original"),
+             ("Next.js", "nextjs-original"), ("Tailwind", "tailwindcss-original")]),
+    ("Backend", [("Node.js", "nodejs-original"), ("Express", "express-original"), ("FastAPI", "FastAPI"),
+                 (".NET MAUI", "dotnetcore-original")]),
+    ("Mobile & Games", [("React Native", "react-original"), ("Expo", "expo"), ("Compose", "jetpackcompose-original"),
+                        ("Unity", "unity-original")]),
+    ("Databases", [("MongoDB", "mongodb-original"), ("MySQL", "mysql-original"), ("PostgreSQL", "postgresql-original"),
+                   ("Supabase", "supabase-original"), ("Firebase", "firebase-original")]),
+    ("Cloud & Systems", [("Azure", "azure-original"), ("Docker", "docker-original"), ("Git", "git-original"),
+                         ("Linux", "linux-plain"), ("Raspberry Pi", "raspberrypi-original")]),
+    ("Tools", [("Postman", "postman-original"), ("Figma", "figma-original"), ("JUnit", "junit-original")]),
 ]
 # Marks too dark to read on the dark theme; there they are drawn in the ink colour.
-DARK_MARKS = {"express-original", "amazonwebservices-original-wordmark", "prisma-original",
-              "flask-original", "mysql-original"}
+DARK_MARKS = {"express-original", "rust-original", "expo", "unity-original", "linux-plain"}
 
 # Felix Lee's sleeping cat, a classic of the form.
 NAP = [
@@ -669,13 +618,13 @@ TROT_PAWS = (' " "  " "', '  " "  " "')
 
 def footer(theme):
     W, H = 840, 222
-    c = Svg(W, H, theme, "Let's build something. Open for cool builds and interesting problems; email is "
-            "fastest. A small cat trots across, stops to blink, and trots on.", still=8)
+    c = Svg(W, H, theme, "Let's build something. Software engineering student in Montreal looking for an "
+            "internship; email is fastest. A small cat trots across, stops to blink, and trots on.", still=8)
     t = c.t
     c.add(c.card(2, 2, W - 10, H - 10, fill="band"))
     c.add(c.text(40, 54, "CONTACT", size=11, weight=500, fill="muted", spacing=0.16))
     c.add(c.text(40, 96, "Let’s build something.", size=34, weight=700, spacing=-0.02))
-    c.add(c.text(40, 124, "Open for cool builds and interesting problems. Email is fastest, I answer all of them.",
+    c.add(c.text(40, 124, "Looking for a software development internship. Email is fastest, I answer all of them.",
                  size=14, fill="muted"))
 
     fs, lh = 13, 14
@@ -728,8 +677,8 @@ def frange(a, b, step):
 
 
 PIECES = {
-    "hero": hero, "work-head": work_head, "work-holt": holt, "work-sop-opera": sop_opera,
-    "work-konta": konta, "work-flowsync": flowsync, "stack": stack, "footer": footer,
+    "hero": hero, "work-head": work_head, "work-booksforless": booksforless, "work-greenhouse": greenhouse,
+    "work-chapterzero": chapterzero, "work-eventify": eventify, "stack": stack, "footer": footer,
 }
 
 
@@ -742,13 +691,9 @@ def main():
             (OUT / f"{name}-{theme}.svg").write_text(fn(theme))
         for name, (kind, label) in BUTTONS.items():
             (OUT / f"btn-{name}-{theme}.svg").write_text(button(theme, kind, label))
-    render_views()
     sizes = {p.name: p.stat().st_size // 1024 for p in sorted(OUT.glob("*.svg"))}
     print("  ".join(f"{k} {v}K" for k, v in sizes.items()))
 
 
 if __name__ == "__main__":
-    if "--views" in sys.argv:
-        update_views()
-    else:
-        main()
+    main()

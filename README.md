@@ -1,29 +1,28 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" /><img alt="Aahil Khan, Bareilly, India. Full-stack engineer building AI retrieval and agent systems that hold up in production. A cat sits on a now.txt window: building AI interviews at Oddmind, tinkering with GNOME extensions, chasing OSS contributions, final year at Thapar plus an IIT Madras diploma." src="assets/hero-light.svg" width="100%" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" /><img alt="Imadeddine Ait Benhammou (ImadCode1), Montreal, QC. Software engineering student and computer science tutor building web, mobile, games, and IoT systems. A cat sits on a now.txt window: studying Software Engineering at Bois-de-Boulogne, tutoring CS, building NightFall and IoT, hacked BooksForLess, Cisco CCNA 1 certified, seeking a dev internship." src="assets/hero-light.svg" width="100%" /></picture>
 
-<a href="https://aahil-khan.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg" /><img alt="Portfolio" src="assets/btn-site-light.svg" width="145" /></picture></a>
-<a href="https://www.aahil-khan.xyz/aahil-khan-resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg" /><img alt="Résumé PDF" src="assets/btn-resume-light.svg" width="154" /></picture></a>
-<a href="https://www.linkedin.com/in/aahil-khan77/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg" /><img alt="LinkedIn" src="assets/btn-linkedin-light.svg" width="127" /></picture></a>
-<a href="mailto:aahilminookhan@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg" /><img alt="Email" src="assets/btn-email-light.svg" width="104" /></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-views-dark.svg" /><img alt="Profile views" src="assets/btn-views-light.svg" /></picture><img src="https://komarev.com/ghpvc/?username=aahil-khan" width="0" height="0" alt="" />
+<a href="https://imadcode1.github.io/ImadCode1.portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg" /><img alt="Portfolio" src="assets/btn-site-light.svg" width="145" /></picture></a>
+<a href="https://imadcode1.github.io/ImadCode1.portfolio/CV_Imadeddine_AitBenhammou_EN.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg" /><img alt="Résumé PDF" src="assets/btn-resume-light.svg" width="154" /></picture></a>
+<a href="https://www.linkedin.com/in/imadeddine-mohamed-a%C3%AFt-benhammou-331783331/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg" /><img alt="LinkedIn" src="assets/btn-linkedin-light.svg" width="127" /></picture></a>
+<a href="mailto:imadeddineait1@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg" /><img alt="Email" src="assets/btn-email-light.svg" width="104" /></picture></a>
 
-I build whatever sends me down a rabbit hole. These days it's mostly software, with a little electronics on the side.
+I build web and mobile apps, games, and connected IoT systems — always learning by shipping.
 
 <br>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-head-dark.svg" /><img alt="Selected work: four things worth opening" src="assets/work-head-light.svg" width="100%" /></picture>
-<a href="https://github.com/holt-oss/holt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-holt-dark.svg" /><img alt="01 holt: finds open-source projects that will actually merge your first PR. Winner, micro1 Frontier Engineering Challenge." src="assets/work-holt-light.svg" width="100%" /></picture></a>
-<a href="https://github.com/aahil-khan/SOP-Opera"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-sop-opera-dark.svg" /><img alt="02 SOP Opera: agentic industrial safety intelligence. Winner, Economic Times AI Hackathon 2.0." src="assets/work-sop-opera-light.svg" width="100%" /></picture></a>
-<a href="https://github.com/konta-oss/konta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-konta-dark.svg" /><img alt="03 Konta: local-first context-aware browsing. Winner, Samsung PRISM Web Agent Hackathon." src="assets/work-konta-light.svg" width="100%" /></picture></a>
-<a href="https://github.com/anoushkawasthi/flowsync"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-flowsync-dark.svg" /><img alt="04 FlowSync AI: project memory for coding agents, over MCP. Innovation Award, Agentic AI Hackathon, Ulster University." src="assets/work-flowsync-light.svg" width="100%" /></picture></a>
+<a href="https://github.com/ImadCode1/BooksForLess"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-booksforless-dark.svg" /><img alt="01 BooksForLess: textbook resale mobile app for students. Built at Hackdécouverte II." src="assets/work-booksforless-light.svg" width="100%" /></picture></a>
+<a href="https://imadcode1.github.io/ImadCode1.portfolio#projets"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-greenhouse-dark.svg" /><img alt="02 Greenhouse IoT: automated vent door with offline sync and Azure cloud control." src="assets/work-greenhouse-light.svg" width="100%" /></picture></a>
+<a href="https://imadcode1.github.io/ImadCode1.portfolio#projets"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-chapterzero-dark.svg" /><img alt="03 ChapterZero: manga reading platform with OAuth and AI summaries." src="assets/work-chapterzero-light.svg" width="100%" /></picture></a>
+<a href="https://imadcode1.github.io/ImadCode1.portfolio#projets"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-eventify-dark.svg" /><img alt="04 Eventify: Android event discovery app with Ticketmaster API, Firebase, and Room." src="assets/work-eventify-light.svg" width="100%" /></picture></a>
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" /><img alt="What I build with. Languages: Python, TypeScript, JavaScript. Frameworks: React, Next.js, Node.js, Express, FastAPI, Flask. Databases: PostgreSQL, MySQL, Redis, DynamoDB, Prisma. Cloud and DevOps: AWS, Docker, GitHub Actions, Nginx, Git. AI and ML: RAG, LangGraph, vector search, LLMs, multi-agent systems. Testing: Jest, Vitest." src="assets/stack-light.svg" width="100%" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" /><img alt="What I build with. Languages: Java, Kotlin, C#, Python, Rust. Web: TypeScript, JavaScript, React, Next.js, Tailwind. Backend: Node.js, Express, FastAPI, .NET MAUI. Mobile and Games: React Native, Expo, Compose, Unity. Databases: MongoDB, MySQL, PostgreSQL, Supabase, Firebase. Cloud and Systems: Azure, Docker, Git, Linux, Raspberry Pi. Tools: Postman, Figma, JUnit." src="assets/stack-light.svg" width="100%" /></picture>
 
 <br><br>
 
-<a href="mailto:aahilminookhan@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" /><img alt="Let's build something. Open for cool builds and interesting problems; email is fastest. A small cat trots across, stops to blink, and trots on." src="assets/footer-light.svg" width="100%" /></picture></a>
+<a href="mailto:imadeddineait1@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" /><img alt="Let's build something. Looking for a software development internship; email is fastest. A small cat trots across, stops to blink, and trots on." src="assets/footer-light.svg" width="100%" /></picture></a>
 
 <br>
 
- <sub>The design of this README and [aahil.is-a.dev](https://aahil.is-a.dev) is mine, and the site code is [MIT](https://github.com/aahil-khan/portfolio-canvas). If you take inspiration from either, credit is appreciated. Please don't copy the layout 1:1 :) </sub>
+<sub>README design inspired by [aahil.is-a.dev](https://aahil.is-a.dev) ([MIT](https://github.com/aahil-khan/portfolio-canvas)).</sub>
