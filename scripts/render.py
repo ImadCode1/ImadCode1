@@ -265,7 +265,7 @@ NOW = [
     ("", "at Bois-de-Boulogne"),
     ("tutoring", "Computer Science"),
     ("building", "NightFall + IoT"),
-    ("hacked", "BooksForLess"),
+    ("shipped", "BooksForLess"),
     ("certified", "Cisco CCNA 1"),
     ("seeking", "Dev internship"),
 ]
@@ -276,7 +276,7 @@ def hero(theme):
     c = Svg(W, H, theme, "Imadeddine Ait Benhammou (ImadCode1), Montreal, QC. Software engineering student "
             "and computer science tutor building web, mobile, games, and IoT systems. A cat sits on a now.txt "
             "window: studying Software Engineering at Bois-de-Boulogne, tutoring CS, building NightFall and IoT, "
-            "hacked BooksForLess, Cisco CCNA 1 certified, seeking a dev internship.",
+            "shipped BooksForLess, Cisco CCNA 1 certified, seeking a dev internship.",
             still=6)
     t = c.t
     c.add(c.paper(2, 2, W - 10, H - 10))
